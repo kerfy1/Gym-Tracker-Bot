@@ -1,0 +1,31 @@
+# --- секреты ---
+.env
+
+# --- данные пользователей (никогда не в git!) ---
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# --- выгрузки истории тренировок ---
+workout_history*
+backups/
+restore/
+checkrestore/
+
+# --- ключи облака ---
+*-sa.json
+rclone.conf
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# --- редакторы и ОС ---
+.idea/
+.vscode/
+.DS_Store

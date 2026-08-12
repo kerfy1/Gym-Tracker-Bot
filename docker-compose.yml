@@ -1,0 +1,21 @@
+services:
+  bot:
+    build: .
+    container_name: fitness-bot
+    restart: unless-stopped
+    env_file: .env
+    # Контейнер работает под UID/GID хоста (владельца ./data), а не root.
+    # Значения берутся из .env (см. DEPLOYMENT.md). По умолчанию 1000:1000.
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      # держим данные в томе, а не внутри контейнера
+      - DB_PATH=/app/data/bot.db
+      - PROFILES_DIR=/app/data/profiles
+    volumes:
+      - ./data:/app/data
+    # логи не растут бесконечно
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

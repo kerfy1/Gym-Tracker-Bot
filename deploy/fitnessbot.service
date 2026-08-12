@@ -1,0 +1,20 @@
+# systemd-юнит. Положить в /etc/systemd/system/fitnessbot.service
+# Отредактируй User и пути под свой сервер.
+[Unit]
+Description=Fitness Trainer Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fitnessbot
+WorkingDirectory=/opt/fitness_bot
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/fitness_bot/venv/bin/python /opt/fitness_bot/main.py
+Restart=always
+RestartSec=5
+# мягкое ограничение ресурсов (по желанию)
+# MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target

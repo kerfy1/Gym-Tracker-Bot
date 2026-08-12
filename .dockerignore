@@ -1,0 +1,16 @@
+.git/
+.gitignore
+.env
+data/
+*.db
+*.db-wal
+*.db-shm
+workout_history*
+backups/
+restore/
+checkrestore/
+*-sa.json
+__pycache__/
+*.pyc
+venv/
+.venv/
