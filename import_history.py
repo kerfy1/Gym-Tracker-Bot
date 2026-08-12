@@ -13,8 +13,8 @@
     (порядок = по частоте использования, слоты чередования — по эвристике).
 
 Запуск:
-    python import_history.py workout_history.txt --user 422349146
-    python import_history.py workout_history.txt --user 422349146 --db data/bot.db
+    python import_history.py workout_history.txt --user 123456789
+    python import_history.py workout_history.txt --user 123456789 --db data/bot.db
 
 Безопасно: если тренировка с такой же датой и группой уже есть — она пропускается.
 """
